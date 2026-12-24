@@ -24,7 +24,9 @@ TutoTutoにも採点結果への追加質問があるが、DoriDoriの本文索�
 - DoriDori固有の変更は `repos/doridori-app` に入れる。
 - 採点・追加質問・本文参照・認証・課金の共有APIは `repos/home-teacher-api` に入れる。アプリ側にサーバー実装を複製しない。
 - 共通UI・PDF表示・保存・認証は `repos/home-teacher-common`、描画基盤は `repos/drawing-common` に入れる。
-- 共通ライブラリを変更する際は、TutoTuto・DoriDori・CopiCopiで必要な互換性を確認する。各メタが固定するコミットは異なる場合がある。
+- 共通リポジトリは同じリモートの `main` を使う。アプリ別の常用ブランチを作らず、表示や操作の差はモード・引数・各アプリが渡す内容で切り替える。
+- `home-teacher-common` と `drawing-common` は3アプリ、`home-teacher-api` はTutoTutoとDoriDoriで、それぞれ同じ検証済みコミットにgitlinkを揃える。API内の `repos/home-teacher-common` も対象。CopiCopiのAPI・認証・課金は独立させる。
+- 共通変更は利用先の型チェック・テスト・ビルドを確認し、共通リポジトリ、依存するAPI・アプリ、各メタの順で公開する。更新時に他の固定コミットや未コミット変更を巻き込まない。
 - サブモジュールは初期化直後にdetached HEADになり得る。変更前に状態を確認し、作業ブランチを選ぶ。
 - 既存の未コミット変更を上書きしない。
 
